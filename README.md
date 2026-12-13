@@ -26,7 +26,7 @@ This project analyzes **264,628 registered electric vehicle records** across Was
 | Linear Regression (baseline) | 24.67 | 0.906 |
 | **Random Forest (final)** | **7.05** | **0.992** |
 
-- **Random Forest explains 99.2% of variance** in electric range
+- **Random Forest achieved R² = 0.992 on the reported record split.** Generalization to unseen vehicle models has not been established.
 - **Top predictor: `model_year`** — newer vehicles travel farther
 - EV registrations grew **exponentially** after 2020, peaking at **60,157 in 2023**
 - **Tesla dominates** Washington's EV market by a wide margin
@@ -113,7 +113,7 @@ Pipeline([
 ### Residual Diagnostics
 - ✅ Residuals centered at zero (no bias)
 - ✅ Random scatter around zero line (homoscedasticity)
-- ✅ R² consistently **0.97–0.99 across all model year groups** (strong generalization)
+- ✅ R² consistently **0.97–0.99 across all model year groups** (within the evaluated data)
 
 ### Partial Dependence Plots
 - `model_year` shows positive slope until ~2020 (improving battery tech)
@@ -126,10 +126,10 @@ Pipeline([
 
 ```
 washington-ev-analysis/
-├── Mini_Project.ipynb         # Full analysis notebook
-├── EV_Cleaned.csv             # Cleaned dataset (264K records)
-├── README.md                  # This file
-└── requirements.txt           # Python dependencies
+├── EV_Project.ipynb           # Full analysis notebook
+├── README.md
+├── LICENSE
+└── .gitignore
 ```
 
 ---
@@ -138,12 +138,14 @@ washington-ev-analysis/
 
 ### Install Dependencies
 ```bash
-pip install -r requirements.txt
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
 ```
+
+Obtain the source EV population data from the Washington State Department of Licensing and adjust the notebook data paths. The original dataset snapshot is not included.
 
 ### Run the Notebook
 ```bash
-jupyter notebook Mini_Project.ipynb
+jupyter notebook EV_Project.ipynb
 ```
 
 ### Requirements
@@ -160,6 +162,8 @@ jupyter
 
 ## ⚠️ Limitations
 
+- Potential target leakage: CAFV eligibility may depend on electric range. Re-evaluate without `eligible` and use vehicle-model-grouped splits before claiming unseen-model performance.
+- Investigate whether zero range represents unreported range.
 - `model_year` is a proxy — not actual purchase date
 - Dataset limited to **Washington State** (may not generalize nationally)
 - `make` and `model` capped to top 20 brands (rare brands excluded)
@@ -190,7 +194,7 @@ jupyter
 ## 👤 Author
 
 **Paramdeep Nijjer**
-- GitHub: [@paramdeepnijjer-bliip](https://github.com/paramdeepnijjer-bliip)
+- GitHub: [@paramdeepnijjer-blip](https://github.com/paramdeepnijjer-blip)
 - LinkedIn: [https://www.linkedin.com/in/paramdeepnijjer/]
 
 ---
