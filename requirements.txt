@@ -1,0 +1,7 @@
+# Direct imports from the published notebook; versions not independently validated.
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+jupyter
